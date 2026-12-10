@@ -50,9 +50,16 @@ mlops-td/
 
 ## Installation and execution
 
-Prerequisites: Docker and Docker Compose.
+Prerequisites: Git, Docker and Docker Compose.
 
-From the project root directory, run:
+Clone the repository:
+
+```bash
+git clone https://github.com/xilian111/mlops-iris-prediction.git
+cd mlops-iris-prediction
+```
+
+Build and start all services:
 
 ```bash
 docker compose up --build -d
@@ -69,6 +76,33 @@ Open the application:
 - Streamlit: http://localhost:8501
 - FastAPI documentation: http://localhost:8000/docs
 
+## Model training
+
+The application uses a Random Forest classifier trained
+on the Iris dataset.
+
+| Model information | Value |
+|---|---|
+| Dataset | Iris |
+| Algorithm | Random Forest |
+| Number of trees | 100 |
+| Training set | 80% |
+| Test set | 20% |
+| Random seed | 42 |
+| Test accuracy | 90% |
+
+The pretrained model is already included in the repository.
+
+To retrain the model locally, install uv and run:
+
+```bash
+cd server
+uv sync
+uv run train.py
+cd ..
+docker compose up --build -d
+```
+
 ## Prediction example
 
 Enter the following measurements in centimeters:
@@ -81,6 +115,19 @@ Enter the following measurements in centimeters:
 | Petal width | 0.2 |
 
 Expected prediction: `setosa`.
+
+## Fruit database demonstration
+
+The Streamlit interface also provides a database
+demonstration implemented during the MLOps tutorial.
+
+Users can:
+
+- Add a fruit to MongoDB.
+- Retrieve and display all stored fruit records.
+
+All database operations are performed through the
+FastAPI backend.
 
 ## API endpoints
 
